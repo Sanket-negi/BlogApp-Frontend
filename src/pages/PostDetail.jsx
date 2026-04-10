@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { createComment, getPostById } from '../api';
-import { getToken } from '../auth';
+import { Link, useParams } from 'react-router-dom';
+import { createComment, deleteComment, getPostById } from '../api';
+import { getToken, getUsernameFromToken } from '../auth';
 import { formatDate, getImageUrl } from '../utils';
 
 function PostDetail() {
@@ -51,7 +51,27 @@ function PostDetail() {
     }
   };
 
+  const handleDeleteComment = async (commentId) => {
+    if (!window.confirm('Delete this comment?')) {
+      return;
+    }
+
+    setSubmitting(true);
+    setError('');
+
+    try {
+      await deleteComment(commentId, token);
+      await loadPost();
+    } catch (err) {
+      setError(err.message || 'Unable to delete comment');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const imageUrl = getImageUrl(post?.imageUrl);
+  const currentUsername = getUsernameFromToken();
+  const isAuthor = post?.user?.username === currentUsername;
 
   return (
     <div className="page post-detail-page">
@@ -69,6 +89,11 @@ function PostDetail() {
               <span>{post.user?.username}</span>
               <span>{formatDate(post.addeddate)}</span>
             </div>
+            {isAuthor && (
+              <Link className="button small" to={`/posts/${postId}/edit`}>
+                Edit Post
+              </Link>
+            )}
             <p className="post-detail-content">{post.postContent}</p>
             <section className="comments-section">
               <h2>Comments</h2>
@@ -76,7 +101,14 @@ function PostDetail() {
                 <ul className="comment-list">
                   {post.comments.map((comment) => (
                     <li key={comment.id} className="comment-item">
-                      {comment.content}
+                      <span>{comment.content}</span>
+                      <button
+                        type="button"
+                        className="button small button-danger"
+                        onClick={() => handleDeleteComment(comment.id)}
+                      >
+                        Delete
+                      </button>
                     </li>
                   ))}
                 </ul>

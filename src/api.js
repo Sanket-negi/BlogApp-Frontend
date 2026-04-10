@@ -59,6 +59,13 @@ export async function getPostsByCategory(categoryId, token) {
   return handleResponse(response);
 }
 
+export async function getPostsByUser(userId, token) {
+  const response = await fetch(`${BASE_URL}/posts/user/${userId}/posts`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return handleResponse(response);
+}
+
 export async function getPostById(postId, token) {
   const response = await fetch(`${BASE_URL}/posts/${postId}`, {
     headers: { Authorization: `Bearer ${token}` },
@@ -73,9 +80,65 @@ export async function getCategories(token) {
   return handleResponse(response);
 }
 
+export async function createCategory(categoryData, token) {
+  const response = await fetch(`${BASE_URL}/categories/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(categoryData),
+  });
+  return handleResponse(response);
+}
+
+export async function updateCategory(categoryId, categoryData, token) {
+  const response = await fetch(`${BASE_URL}/categories/${categoryId}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(categoryData),
+  });
+  return handleResponse(response);
+}
+
+export async function deleteCategory(categoryId, token) {
+  const response = await fetch(`${BASE_URL}/categories/${categoryId}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return handleResponse(response);
+}
+
 export async function getUsers(token) {
   const response = await fetch(`${BASE_URL}/users/`, {
     headers: { Authorization: `Bearer ${token}` },
+  });
+  return handleResponse(response);
+}
+
+export async function updateUser(userId, userData, token) {
+  const response = await fetch(`${BASE_URL}/users/${userId}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(userData),
+  });
+  return handleResponse(response);
+}
+
+export async function deleteUser(userId, token) {
+  const response = await fetch(`${BASE_URL}/users/${userId}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
   });
   return handleResponse(response);
 }
@@ -92,6 +155,28 @@ export async function createPost(postData, userId, categoryId, token) {
   return handleResponse(response);
 }
 
+export async function updatePost(postId, postData, token) {
+  const response = await fetch(`${BASE_URL}/posts/${postId}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(postData),
+  });
+  return handleResponse(response);
+}
+
+export async function deletePost(postId, token) {
+  const response = await fetch(`${BASE_URL}/posts/${postId}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return handleResponse(response);
+}
+
 export async function createComment(postId, commentData, token) {
   const response = await fetch(`${BASE_URL}/posts/${postId}/comments`, {
     method: 'POST',
@@ -100,6 +185,16 @@ export async function createComment(postId, commentData, token) {
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(commentData),
+  });
+  return handleResponse(response);
+}
+
+export async function deleteComment(commentId, token) {
+  const response = await fetch(`${BASE_URL}/comments/${commentId}`, {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
   });
   return handleResponse(response);
 }

@@ -21,6 +21,9 @@ function Navbar() {
         {token ? (
           <>
             <Link to="/">Home</Link>
+            <Link to="/categories">Categories</Link>
+            <Link to="/profile">Profile</Link>
+            <Link to="/my-posts">My Posts</Link>
             <Link to="/create">Create Post</Link>
             <button type="button" className="button-link" onClick={handleLogout}>
               Logout
