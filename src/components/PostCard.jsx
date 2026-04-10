@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { formatDate, getImageUrl } from '../utils';
 
 function PostCard({ post }) {
-  const imageUrl = getImageUrl(post.imageName);
+  const imageUrl = getImageUrl(post.imageUrl);
   return (
     <article className="post-card">
       {imageUrl && <img className="post-card-image" src={imageUrl} alt={post.postTitle} />}

@@ -8,7 +8,7 @@ export function formatDate(value) {
 }
 
 export function getImageUrl(imageUrl) {
-  if (!imageUrl) return "/fallback.png"; // fallback image
+  if (!imageUrl) return null;
 
   return imageUrl;
 }

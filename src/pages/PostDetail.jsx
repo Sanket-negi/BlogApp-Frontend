@@ -51,7 +51,7 @@ function PostDetail() {
     }
   };
 
-  const imageUrl = getImageUrl(post?.imageName);
+  const imageUrl = getImageUrl(post?.imageUrl);
 
   return (
     <div className="page post-detail-page">
