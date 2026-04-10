@@ -7,8 +7,8 @@ export function formatDate(value) {
   });
 }
 
-export function getImageUrl(imageName) {
-  if (!imageName) return "/fallback.png"; // local fallback
+export function getImageUrl(imageUrl) {
+  if (!imageUrl) return "/fallback.png"; // fallback image
 
-  return `https://blogapplication-backend-pf70.onrender.com/api/posts/post/image/${imageName}`;
+  return imageUrl;
 }
