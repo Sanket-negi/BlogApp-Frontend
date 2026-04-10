@@ -1,4 +1,4 @@
-const BASE_URL = 'https://blogapplication-backend-pf70.onrender.com/api';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 function handleResponse(response) {
   if (response.ok) {
